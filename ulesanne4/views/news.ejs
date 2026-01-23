@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="et">
+
+<%- include('includes/head', { title: 'Avaleht' }) %>
+
+    <body>
+        <%- include('includes/nav') %>
+
+            <header class="bg-light py-5 border-bottom">
+                <div class="container">
+                    <h1 class="display-6">
+                        <%= news.title %>
+                    </h1>
+                    <p>
+                        <%= news.content %>
+                    </p>
+                    <p>
+                        Lisatud:
+                        <%= news.date %>
+                    </p>
+                </div>
+            </header>
+
+            <main class="container my-4">
+                <a href="/">Tagasi avalehele</a>
+                <a href="/news/delete/<%= news.id %>" style="color: red">Kustuta</a>
+                <a href="/news/edit/<%= news.id %>" style="color: yellow">Muuda</a>
+            </main>
+
+            <%- include('includes/footer') %>
+    </body>
+
+</html>

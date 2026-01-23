@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="et">
+
+<%- include('includes/head', { title: 'Avaleht' }) %>
+
+    <body>
+
+        <%- include('includes/nav') %>
+
+
+
+            <header class="bg-light py-5 border-bottom">
+                <div class="container">
+
+                    <% if (msg==='success' ) { %>
+                        <p class="success" style="padding: 10px; border: 1px solid green;">Õnnestus</p>
+                        <% } %>
+
+                            <% if (msg==='failed' ) { %>
+                                <p class="error" style="padding: 10px; border: 1px solid red;">
+                                    Viga tekkis, proovi uuesti
+                                </p>
+                                <% } %>
+
+                                    <h1 class="display-6">Avaleht</h1>
+                                    <p class="lead mb-0">Uudised ja teated</p>
+                </div>
+            </header>
+
+            <main class="container my-4">
+                <ul>
+                    <% news.forEach(n=> { %>
+                        <li>
+                            <a href="/news/<%= n.id %>">
+                                <%= n.title %>
+                            </a>
+                        </li>
+                        <% }) %>
+                </ul>
+            </main>
+
+            <%- include('includes/footer') %>
+    </body>
+
+</html>

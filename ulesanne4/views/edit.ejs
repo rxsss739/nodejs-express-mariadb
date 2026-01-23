@@ -1,0 +1,8 @@
+<h1>Muuda uudist</h1>
+
+<form method="POST" action="/news/edit/<%= news.id %>">
+    <input type="text" name="title" value="<%= news.title %>" required><br>
+    <textarea name="content" required><%= news.content %></textarea><br>
+    <button type="submit">Salvesta</button>
+</form>
+<a href="/">Tagasi avalehele</a>
