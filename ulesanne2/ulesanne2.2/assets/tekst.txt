@@ -1,4 +1,0 @@
-õpilane
-administraator
-õpetaja
-külaline
